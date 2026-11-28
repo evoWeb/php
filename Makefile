@@ -79,12 +79,6 @@ endef
 ##@ Commands to call test builds with different arguments
 ##@
 
-$(eval $(call web-target,7.4,debug))
-$(eval $(call web-target,7.4,fpm))
-$(eval $(call web-target,8.0,debug))
-$(eval $(call web-target,8.0,fpm))
-$(eval $(call web-target,8.1,debug))
-$(eval $(call web-target,8.1,fpm))
 $(eval $(call web-target,8.2,debug))
 $(eval $(call web-target,8.2,fpm))
 $(eval $(call web-target,8.3,debug))
@@ -93,6 +87,8 @@ $(eval $(call web-target,8.4,debug))
 $(eval $(call web-target,8.4,fpm))
 $(eval $(call web-target,8.5,debug))
 $(eval $(call web-target,8.5,fpm))
+$(eval $(call web-target,8.6,debug))
+$(eval $(call web-target,8.6,fpm))
 
 $(eval $(call non-web-target,crontab))
 $(eval $(call non-web-target,composer))
@@ -101,12 +97,6 @@ $(eval $(call non-web-target,composer-node))
 
 .PHONY: all-tests
 all-tests: ##@ Run all tests
-all-tests: test-7.4-debug
-all-tests: test-7.4-fpm
-all-tests: test-8.0-debug
-all-tests: test-8.0-fpm
-all-tests: test-8.1-debug
-all-tests: test-8.1-fpm
 all-tests: test-8.2-debug
 all-tests: test-8.2-fpm
 all-tests: test-8.3-debug
@@ -115,6 +105,8 @@ all-tests: test-8.4-debug
 all-tests: test-8.4-fpm
 all-tests: test-8.5-debug
 all-tests: test-8.5-fpm
+all-tests: test-8.6-debug
+all-tests: test-8.6-fpm
 all-tests: test-crontab
 all-tests: test-composer
 all-tests: test-composer-node

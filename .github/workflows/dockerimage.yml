@@ -14,13 +14,11 @@ jobs:
       max-parallel: 4
       matrix:
         version:
-          - number: 7.4
-          - number: "8.0"
-          - number: 8.1
           - number: 8.2
           - number: 8.3
           - number: 8.4
           - number: 8.5
+          - number: 8.6
         type: [ fpm, debug ]
 
     runs-on: ubuntu-latest

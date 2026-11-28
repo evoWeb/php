@@ -111,6 +111,36 @@ all-tests: test-crontab
 all-tests: test-composer
 all-tests: test-composer-node
 
+
+##@
+##@ Commands to create new tags
+##@
+
+.PHONY: highest-tag
+highest-tag: ##@ Show the tag with the highest version number
+	echo "Highest tag is: $(shell git -C $(CI_PROJECT_DIR) tag --sort=-version:refname | head -1)"
+
+
+.PHONY: new-patch-level-release
+new-patch-level-release: ##@ Create a new patch level release tag
+	BRANCH=$$(git -C $(CI_PROJECT_DIR) rev-parse --abbrev-ref HEAD)
+	if [ "$$BRANCH" != "main" ]; then
+		echo "Error: releases must be tagged on main (current: $$BRANCH)" >&2
+		exit 1
+	fi
+	if [ -n "$$(git -C $(CI_PROJECT_DIR) status --porcelain)" ]; then
+		echo "Error: working tree is not clean" >&2
+		exit 1
+	fi
+	CURRENT=$$(git -C $(CI_PROJECT_DIR) tag --sort=-version:refname | head -1)
+	MAJOR=$$(echo $$CURRENT | cut -d. -f1)
+	MINOR=$$(echo $$CURRENT | cut -d. -f2)
+	PATCH=$$(echo $$CURRENT | cut -d. -f3)
+	NEW="$$MAJOR.$$MINOR.$$((PATCH + 1))"
+	echo "Creating patch release $$CURRENT → $$NEW"
+	git -C $(CI_PROJECT_DIR) tag -a $$NEW -m "Release $$NEW"
+
+
 help:
 	@printf "\nUsage: make \033[32m<command>\033[0m\n"
 	grep -F -h "##@" $(MAKEFILE_LIST) | \

@@ -86,4 +86,4 @@ HEALTHCHECK \
 
 WORKDIR /usr/local/apache2/htdocs/
 USER www-data
-CMD ["php-fpm8.5"]
+CMD ["php-fpm8.6"]

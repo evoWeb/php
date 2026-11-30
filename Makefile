@@ -37,7 +37,7 @@ endef
 # $(1)=version $(2)=type
 define web-target
 .PHONY: test-$(1)-$(2)
-test-$(1)-$(2): ##@ Run test build of PHP $(1)[7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5] $(2)[fpm, debug]
+test-$(1)-$(2): ##@ Run test build of PHP $(1)[8.2, 8.3, 8.4, 8.5, 8.6] $(2)[fpm, debug]
 test-$(1)-$(2): VERSION=$(1)
 test-$(1)-$(2): TYPE=$(2)
 test-$(1)-$(2):

@@ -4,7 +4,7 @@ USER root
 ARG ADDITIONAL_PACKAGES=""
 ARG COMPOSER_FILE_HASH="dac665fdc30fdd8ec78b38b9800061b4150413ff2e3b6f88543c636f7cd84f6db9189d43a81e5503cda447da73c7e5b6"
 ARG TYPE="fpm"
-ARG VERSION=8.3
+ARG VERSION=8.2
 ENV LOCALE="de_DE.UTF-8 UTF-8\nen_US.UTF-8 UTF-8"
 ENV PHPIZE_DEPS="wget gnupg2 lsb-release libfreetype6-dev libicu-dev libpng-dev libjpeg-dev libtiff-dev libwebp-dev libavif-dev libheif-dev libxml2-dev libzip-dev locales"
 ENV VERSION=${VERSION}

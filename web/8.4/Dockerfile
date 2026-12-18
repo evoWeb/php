@@ -73,7 +73,8 @@ RUN set -eux; \
  && php -r "unlink('composer-setup.php');"; \
     mkdir -p /usr/local/apache2/htdocs/ \
  && chgrp www-data /var/log \
- && chmod gu+w /var/log
+ && chmod gu+w /var/log \
+ && install -m 0640 -o www-data -g adm /dev/null /var/log/php${VERSION}-fpm.log
 
 COPY ./config/${TYPE}-custom.ini /etc/php/${VERSION}/fpm/conf.d/z-custom.ini
 COPY ./config/www.conf /etc/php/${VERSION}/fpm/pool.d/www.conf

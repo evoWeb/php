@@ -2,7 +2,7 @@
 FROM composer:2 AS composer
 
 # Create base image
-FROM php:8-cli-alpine3.21
+FROM php:8-cli-alpine
 
 # Copy artifacts from component images
 COPY --from=composer /usr/bin/composer /usr/bin/composer
